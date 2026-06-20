@@ -1,0 +1,120 @@
+.history-modal {
+  max-width: 540px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  overflow-y: auto;
+  max-height: 52vh;
+  padding-right: 0.25rem;
+  margin: 0 -0.25rem 0 0;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.8rem;
+  background: var(--ink-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: border-color var(--t-fast), background var(--t-fast), transform var(--t-fast);
+}
+.history-item:hover {
+  background: var(--ink-3);
+  border-color: var(--border-mid);
+  transform: translateX(2px);
+}
+
+.history-item-glyph {
+  flex-shrink: 0;
+  width: 1.85rem;
+  height: 1.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-sm);
+  background: var(--ember-soft);
+  color: var(--ember-bright);
+}
+
+.history-item-info {
+  flex: 1;
+  min-width: 0;
+}
+.history-item-title {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 0.2rem;
+}
+.history-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+}
+.history-mode-tag {
+  color: var(--ember-bright);
+}
+
+.history-item-delete {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  background: none;
+  border: none;
+  color: var(--text-faint);
+  cursor: pointer;
+  border-radius: var(--r-sm);
+  transition: color var(--t-fast), background var(--t-fast), opacity var(--t-fast);
+  opacity: 0;
+}
+.history-item:hover .history-item-delete { opacity: 1; }
+.history-item-delete:hover {
+  color: var(--danger);
+  background: rgba(217, 106, 90, 0.1);
+}
+
+.history-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--text-faint);
+}
+.history-empty-mark {
+  display: inline-flex;
+  margin-bottom: 0.85rem;
+  color: var(--text-ghost);
+}
+.history-empty p {
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.history-footer {
+  display: flex;
+  justify-content: center;
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+.history-clear-btn {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+.history-clear-btn:hover { color: var(--danger); }

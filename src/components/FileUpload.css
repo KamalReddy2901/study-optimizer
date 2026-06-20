@@ -1,0 +1,120 @@
+.file-upload {
+  width: 100%;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 1.5rem 1.25rem;
+  border: 1px dashed var(--border-mid);
+  border-radius: var(--r-md);
+  background: var(--ink-2);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color var(--t-fast), background var(--t-fast), box-shadow var(--t-fast);
+}
+.dropzone:hover {
+  border-color: var(--ember-line);
+  background: var(--ink-3);
+}
+.dropzone.drag-over {
+  border-color: var(--ember);
+  background: var(--ember-soft);
+  box-shadow: var(--ember-glow);
+}
+
+.dropzone-mark {
+  color: var(--text-faint);
+  display: inline-flex;
+  transition: color var(--t-fast);
+}
+.dropzone:hover .dropzone-mark,
+.dropzone.drag-over .dropzone-mark {
+  color: var(--ember-bright);
+}
+
+.dropzone-text {
+  font-size: 0.92rem;
+  color: var(--text-dim);
+}
+.dropzone-text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.dropzone-hint {
+  font-size: 0.76rem;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+/* compact when files present */
+.dropzone.has-files {
+  padding: 1rem;
+}
+
+/* --- File list ----------------------------------------------- */
+.file-list {
+  list-style: none;
+  margin-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  background: var(--ink-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  animation: rise 0.3s var(--ease-out) both;
+}
+.file-item:hover {
+  border-color: var(--border-mid);
+  background: var(--ink-3);
+}
+.file-item-glyph {
+  display: inline-flex;
+  color: var(--ember);
+  flex-shrink: 0;
+}
+.file-item-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.86rem;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.file-item-size {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  flex-shrink: 0;
+}
+.file-item-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+  border-radius: var(--r-sm);
+  transition: color var(--t-fast), background var(--t-fast);
+  flex-shrink: 0;
+}
+.file-item-remove:hover {
+  color: var(--danger);
+  background: rgba(217, 106, 90, 0.1);
+}
+
+.file-upload-hidden { display: none; }
