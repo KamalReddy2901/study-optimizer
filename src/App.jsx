@@ -119,7 +119,12 @@ function App() {
         {page !== 'landing' && (
           <header className="topbar">
             <div className="topbar-brand" onClick={goHome} role="button" tabIndex={0}
-              onKeyDown={(e) => e.key === 'Enter' && goHome()}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  if (e.key === ' ') e.preventDefault();
+                  goHome();
+                }
+              }}
             >
               <Brand size={28} />
               <span className="brand-word">Study Optimizer</span>

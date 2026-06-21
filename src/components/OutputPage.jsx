@@ -22,6 +22,13 @@ import ModeIcon from "./ModeIcon";
 import { getMode } from "../modes";
 import "./OutputPage.css";
 
+const flattenText = (node) => {
+  if (typeof node === "string") return node;
+  if (Array.isArray(node)) return node.map(flattenText).join("");
+  if (node?.props?.children) return flattenText(node.props.children);
+  return "";
+};
+
 export default function OutputPage({
   output,
   mode,
@@ -41,13 +48,6 @@ export default function OutputPage({
   const topbarRef = useRef(null);
   const searchBarRef = useRef(null);
   const [layoutVars, setLayoutVars] = useState({});
-
-  const flattenText = useCallback((node) => {
-    if (typeof node === "string") return node;
-    if (Array.isArray(node)) return node.map(flattenText).join("");
-    if (node?.props?.children) return flattenText(node.props.children);
-    return "";
-  }, []);
 
   const stats = useMemo(() => {
     const words = output.split(/\s+/).filter(Boolean).length;
@@ -130,7 +130,7 @@ export default function OutputPage({
       });
 
     if (!searchQuery.trim()) {
-      setSearchMatchCount(0);
+      setSearchMatchCount(0); // eslint-disable-line react-hooks/set-state-in-effect
       return;
     }
 
@@ -174,8 +174,8 @@ export default function OutputPage({
       }
     };
     walk(contentRef.current);
-    setSearchMatchCount(count);
-  }, [searchQuery]);
+    if (searchMatchCount !== count) setSearchMatchCount(count);
+  }, [searchQuery, searchMatchCount]);
 
   // Ctrl/Cmd+F
   useEffect(() => {
@@ -251,22 +251,19 @@ export default function OutputPage({
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const headingRenderer = useCallback(
-    (level) => {
-      const Tag = `h${level}`;
-      return function HeadingComponent({ children }) {
-        // Use the same flattenText logic used elsewhere to produce stable IDs even when
-        // heading children contain nested elements or emoji.
-        const text = flattenText(children);
-        const id = text
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/(^-|-$)/g, "");
-        return <Tag id={id}>{children}</Tag>;
-      };
-    },
-    [flattenText],
-  );
+  const headingRenderer = useCallback((level) => {
+    const Tag = `h${level}`;
+    return function HeadingComponent({ children }) {
+      // Use the same flattenText logic used elsewhere to produce stable IDs even when
+      // heading children contain nested elements or emoji.
+      const text = flattenText(children);
+      const id = text
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
+      return <Tag id={id}>{children}</Tag>;
+    };
+  }, []);
 
   return (
     <div className="output-page" style={layoutVars}>
