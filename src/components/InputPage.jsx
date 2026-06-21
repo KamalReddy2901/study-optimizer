@@ -91,6 +91,12 @@ export default function InputPage({
         <div
           className="input-warn"
           onClick={onOpenSettings}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              if (e.key === " ") e.preventDefault();
+              onOpenSettings();
+            }
+          }}
           role="button"
           tabIndex={0}
         >

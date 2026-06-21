@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Clock, Trash2, X, FileText } from 'lucide-react';
 import ModeIcon from './ModeIcon';
 import { getHistory, deleteHistoryEntry, clearHistory } from '../services/historyService';
@@ -29,6 +29,14 @@ function formatDate(timestamp) {
 
 export default function HistoryPanel({ onClose, onLoadEntry }) {
   const [entries, setEntries] = useState(() => getHistory());
+
+  useEffect(() => {
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, [onClose]);
 
   const handleDelete = (e, id) => {
     e.stopPropagation();
